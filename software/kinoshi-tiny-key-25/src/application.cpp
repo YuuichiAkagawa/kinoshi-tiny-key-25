@@ -33,6 +33,7 @@ struct Status
     int pitch_bend_direction    = 0;  // -1, 0, 1
     bool should_send_pitch_bend = false;
     const float pitch_bend_step = (8192.f / (config::pitch_bend_time / 1000.f)) / (1000.f * 1000.f / config::kApplicationTimerIntervalUs);  // per timer tick
+    bool is_hold                = false;
     struct KeyboardStatus
     {
         bool shouldSend;
@@ -107,6 +108,9 @@ void processKeyboard()
                 Serial.printf("Note On sent: note=%d, velocity=%d, channel=%d\n",
                               on_note_number, status_.noteon_velocity, config::kMidiChannel);
             } else {  // off
+                if( status_.is_hold ){
+                    continue; // ignore note off when hold is active
+                }
                 const auto off_note_number = status_.keyboard_status[i].noteOnNoteNumber;
                 if (off_note_number >= 0) {
                     midi_process::sendNoteOff(off_note_number, 0, config::kMidiChannel);
@@ -131,7 +135,18 @@ void switchStateChanged(uint32_t switch_index, const int off_on)
         }
             return;
         case switches::Switches::kSwitchIdSustain:
-            midi_process::sendSustain(off_on != 0, config::kMidiChannel);
+            //midi_process::sendSustain(off_on != 0, config::kMidiChannel);
+            // toggle hold mode on press
+            if( off_on != 0 ){
+                if( !status_.is_hold ){
+                    status_.is_hold = true;
+                    leds::setOnboardLed(10);
+                }else{
+                    status_.is_hold = false;
+                    leds::setOnboardLed(0);
+                    midi_process::sendAllNotesOff(config::kMidiChannel);
+                }
+            }
             return;
         case switches::Switches::kSwitchIdModulation:
             midi_process::sendMoulation(off_on != 0, config::kMidiChannel);

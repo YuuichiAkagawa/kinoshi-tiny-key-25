@@ -20,6 +20,7 @@ void sendNoteOff(uint8_t note, uint8_t velocity, uint8_t channel);
 void sendMoulation(bool on, uint8_t channel);
 void sendPitchBend(int16_t value, uint8_t channel);
 void sendSustain(bool on, uint8_t channel);
+void sendAllNotesOff(uint8_t channel);
 }  // namespace kinoshita_lab::tiny_kino_key_25::midi_process
 
 #endif  // MIDI_H

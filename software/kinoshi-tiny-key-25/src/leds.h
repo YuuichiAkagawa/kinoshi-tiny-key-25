@@ -27,6 +27,7 @@ enum
 void initialize();
 
 void setOctaveLed(const int octave);
+void setOnboardLed(const int index);
 } // namespace kinoshita_lab::tiny_kino_key_25::leds
 
 #endif // LEDS_H

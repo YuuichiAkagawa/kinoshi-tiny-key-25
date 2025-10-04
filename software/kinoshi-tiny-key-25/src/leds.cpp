@@ -11,6 +11,7 @@
 namespace
 {
 CRGB oct_led[1];
+CRGB zero_leds[1];
 }
 
 namespace kinoshita_lab::kinoshi_tiny_key_25::leds
@@ -18,6 +19,7 @@ namespace kinoshita_lab::kinoshi_tiny_key_25::leds
 void initialize()
 {
     FastLED.addLeds<NEOPIXEL, pins::kPinOctaveNeoPixel>(oct_led, 1);
+    FastLED.addLeds<NEOPIXEL, pins::kPinZeroNeoPixel>(zero_leds, 1);
     FastLED.setBrightness(20);
     FastLED.show();
 }
@@ -30,6 +32,12 @@ void setOctaveLed(const int octave)
     const auto index = octave - config::kMinOctave;
     const auto& c   = config::kOctaveColors[index];
     oct_led[0].setRGB(c.r, c.g, c.b);
+    FastLED.show();
+}
+void setOnboardLed(const int index)
+{ 
+    const auto& c   = config::kOctaveColors[index];
+    zero_leds[0].setRGB(c.r, c.g, c.b);
     FastLED.show();
 }
 }

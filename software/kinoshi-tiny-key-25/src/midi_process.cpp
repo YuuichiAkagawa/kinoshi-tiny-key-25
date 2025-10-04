@@ -85,4 +85,9 @@ void sendSustain(bool on, uint8_t channel)
     MIDI_USB.sendControlChange(64, value, channel);
     MIDI_Serial.sendControlChange(64, value, channel);
 }
+void sendAllNotesOff(uint8_t channel)
+{
+    MIDI_USB.sendControlChange(123, 0, channel);
+    MIDI_Serial.sendControlChange(123, 0, channel);
+}
 }
